@@ -33,7 +33,7 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
 - **Comandos:**
   - Desarrollo: `npm run dev`
   - Producción: `npm run build` (next build + `scripts/postbuild.mjs`, salida en `out/`) y `npm run start` (vista previa de `out/` con `scripts/preview.mjs`)
-  - Comprobaciones: `npm run typecheck` y `npm run lint`
+  - Comprobaciones: `npm run typecheck`, `npm run lint` y `npm test` (tras `npm run build`; `tests/site.test.mjs` con node:test)
 - **Archivos clave:**
   - `app/page.tsx`: secciones de la home y JSON-LD.
   - `lib/content.ts`: todos los textos. La página, el JSON-LD y los `llms*.txt` leen de aquí.
@@ -75,6 +75,9 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
   - `/index.md` con la home en Markdown; `/` responde Markdown si se pide `Accept: text/markdown` (`Vary: Accept`, `<link rel="alternate">` y cabecera `Link`).
   - 404 real con ayuda para volver; `favicon.ico` real para no generar errores en consola.
   - Los enlaces del header y el footer son `/#seccion` para que funcionen también desde la 404.
+- **Agentes (Is Agentic):** no se implementan API, OpenAPI, OAuth, MCP ni portal de desarrolladores: NexoGym no tiene API y el enunciado dice que no hace falta crear servicios que no corresponden al proyecto. `llms.txt` lo explica en «Cómo actuar».
+  - Negociación de Markdown y 404 en Markdown con `routes` de `vercel.json` (las `rewrites` van después del sistema de archivos y no se aplicarían a `/`).
+  - Las URL de despliegue (`*-jaume6.vercel.app`) están protegidas por Vercel Authentication: los escáneres ven el login de Vercel. Hay que auditar el dominio de producción o desactivar la protección.
 - **Pingdom:** pocas peticiones (HTML, fuente, icono y manifest), compresión y `Cache-Control` en `vercel.json` (inmutable para `/_next/static`).
 - **URL pública:** se toma sola de `VERCEL_PROJECT_PRODUCTION_URL`. Se puede forzar con `NEXT_PUBLIC_SITE_URL`.
 
@@ -101,13 +104,18 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
 - Adaptada la web al «100/100 Challenge»:
   - Sitio estático sin runtime de cliente, 404, `/index.md` con negociación de contenido, `favicon.ico`, imágenes `.png` y `vercel.json`.
   - Lighthouse local sobre `out/`: escritorio 100/100/100/100; móvil 100/100/100/100 en 4 de 4 pasadas (LCP 1,4 s, TBT 30–80 ms). HTML de la home: 24 KB comprimido (antes 61 KB) y 0 KB de JS.
+- Primer escaneo de Is Agentic: 35/100, pero sobre la pantalla de login de Vercel (la URL de despliegue estaba protegida), no sobre la landing.
+  - Añadidos: 404 en Markdown (`/404.md`, servida con 404 a quien pide `Accept: text/markdown`), guía «cuándo usar» en `llms.txt`, `llms-full.txt` e `index.md`, y enlace a `/index.md` en `llms.txt`.
+  - Negociación de `/` pasada de `rewrites` a `routes`.
+  - Vista previa local que aplica las `routes` de `vercel.json` y 21 tests con `node:test` (todos pasan).
 
 ## Pendiente
 
 - [x] Sustituir el correo provisional en `lib/site.ts`.
 - [x] Primer commit y subida a GitHub.
-- [ ] Hacer commit y push de los cambios del «100/100 Challenge».
+- [x] Hacer commit y push de los cambios del «100/100 Challenge» (commit 34dfd0c).
 - [ ] Importar el repositorio en Vercel y desplegarlo (`vercel.json` ya fija build y salida).
 - [ ] Comprobar en la URL pública: `curl -H "Accept: text/markdown"` en `/`, código 404 en una ruta inventada y tipos MIME de `/og.png` e `/index.md`.
+- [ ] Averiguar el dominio de producción en Vercel (Project → Settings → Domains) o desactivar Deployment Protection, y repetir Is Agentic sobre esa URL.
 - [ ] Pasar las tres auditorías sobre la URL pública de Vercel y anotar aquí los resultados.
 - [ ] Montar el PDF de entrega de 7 páginas.

@@ -16,7 +16,8 @@ La web se genera como **sitio estático** (`output: "export"` en `next.config.ts
 npm install
 npm run dev      # desarrollo en http://localhost:3000
 npm run build    # next build + postbuild → out/
-npm run start    # vista previa de out/ en http://localhost:3000
+npm run start    # vista previa de out/ en http://localhost:3000 (aplica las routes de vercel.json)
+npm test         # tests de out/, vercel.json y respuestas HTTP (después de build)
 ```
 
 ## Despliegue en Vercel
@@ -30,6 +31,7 @@ La URL pública se toma sola de `VERCEL_PROJECT_PRODUCTION_URL`. Para un dominio
 - Metadatos, Open Graph, imagen social (`/og.png`) y canonical en `app/layout.tsx`.
 - `robots.txt` (con permiso explícito a los bots de IA), `sitemap.xml` y `manifest.webmanifest` generados desde `app/`.
 - Datos estructurados JSON-LD (WebSite, WebPage, SoftwareApplication y FAQPage) en `app/page.tsx`.
-- `/llms.txt` y `/llms-full.txt` con el contenido de la home en Markdown.
+- `/llms.txt` y `/llms-full.txt` con el contenido de la home en Markdown, incluida una guía de cuándo recomendar NexoGym.
 - `/index.md`: la home en Markdown. También se sirve en `/` cuando se pide con `Accept: text/markdown` (con `Vary: Accept`), y se anuncia con `<link rel="alternate" type="text/markdown">` y la cabecera `Link`.
-- Página 404 real (`app/not-found.tsx`) con enlaces de vuelta a cada sección, a `llms.txt` y a la versión Markdown.
+- Página 404 real (`app/not-found.tsx`) con enlaces de vuelta a cada sección, a `llms.txt` y a la versión Markdown. Si se pide con `Accept: text/markdown`, la 404 llega en Markdown (`/404.md`).
+- La negociación de Markdown y la 404 en Markdown son `routes` de `vercel.json`: se evalúan antes que los archivos (un `rewrite` de `/` nunca se aplicaría, porque `index.html` existe).
