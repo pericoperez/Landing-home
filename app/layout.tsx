@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 
 import "./globals.css"
-import { site, siteUrl } from "@/lib/site"
+import { ogImage, site, siteUrl } from "@/lib/site"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "optional" })
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     languages: { "es-ES": "/" },
-    types: { "text/plain": "/llms.txt" },
+    types: { "text/markdown": "/index.md", "text/plain": "/llms.txt" },
   },
   openGraph: {
     type: "website",
@@ -34,12 +34,15 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    images: [{ url: ogImage.url, alt: ogImage.alt }],
   },
+  icons: { apple: "/apple-touch-icon.png" },
   robots: {
     index: true,
     follow: true,

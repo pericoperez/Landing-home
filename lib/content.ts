@@ -3,11 +3,11 @@
    Los textos hablan de problemas generales del mercado, no de un gimnasio concreto. */
 
 export const navLinks = [
-  { href: "#producto", label: "Producto" },
-  { href: "#funciones", label: "Funciones" },
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#para-quien", label: "Para quién" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "/#producto", label: "Producto" },
+  { href: "/#funciones", label: "Funciones" },
+  { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#para-quien", label: "Para quién" },
+  { href: "/#preguntas", label: "Preguntas" },
 ] as const
 
 export const heroPoints = [

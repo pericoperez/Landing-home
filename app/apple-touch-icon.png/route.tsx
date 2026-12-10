@@ -2,10 +2,10 @@ import { ImageResponse } from "next/og"
 
 import { OgMark } from "@/components/landing/og-mark"
 
-export const size = { width: 180, height: 180 }
-export const contentType = "image/png"
+export const dynamic = "force-static"
 
-export default function AppleIcon() {
+/* Icono para la pantalla de inicio de iOS (180 × 180). */
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -21,6 +21,6 @@ export default function AppleIcon() {
         <OgMark size={180} />
       </div>
     ),
-    { ...size }
+    { width: 180, height: 180 }
   )
 }

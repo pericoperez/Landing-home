@@ -110,8 +110,11 @@ Para probar ${site.name}, escribe a ${site.contactEmail}. Página principal: ${s
 `
 }
 
-export function markdownResponse(body: string) {
+export function markdownResponse(
+  body: string,
+  type: "text/plain" | "text/markdown" = "text/plain"
+) {
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: { "Content-Type": `${type}; charset=utf-8` },
   })
 }

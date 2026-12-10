@@ -19,7 +19,11 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
 - **Enunciado de la actividad actual:**
   - Home pública con estas secciones: Header, Hero, Presentación del producto, Características y funcionalidades, Beneficios, CTA y Footer.
   - Debe estar desplegada en Vercel.
-  - Se evaluará con tres auditorías: rendimiento, SEO y preparación para agentes de IA.
+  - Se evaluará con tres auditorías («The 100/100 Challenge»):
+    - PageSpeed Insights, escritorio y móvil: 100 en Rendimiento, Accesibilidad, Buenas prácticas y SEO.
+    - Is Agentic (is-agentic.com): 100/100.
+    - Pingdom desde Europa: nota A.
+  - Entrega: PDF de 7 páginas `landing-audit-apellido-nombre.pdf` (identificación, captura completa en escritorio y en móvil, PSI escritorio, PSI móvil, Is Agentic y Pingdom).
   - No se aceptan contenidos de relleno ni quitar elementos solo para subir la nota.
 
 ## Stack y comandos
@@ -28,15 +32,18 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
   - Antes de programar, consultar `node_modules/next/dist/docs/` (lo pide AGENTS.md).
 - **Comandos:**
   - Desarrollo: `npm run dev`
-  - Producción: `npm run build` y luego `npm run start`
+  - Producción: `npm run build` (next build + `scripts/postbuild.mjs`, salida en `out/`) y `npm run start` (vista previa de `out/` con `scripts/preview.mjs`)
   - Comprobaciones: `npm run typecheck` y `npm run lint`
 - **Archivos clave:**
   - `app/page.tsx`: secciones de la home y JSON-LD.
   - `lib/content.ts`: todos los textos. La página, el JSON-LD y los `llms*.txt` leen de aquí.
   - `lib/site.ts`: URL del sitio, título, descripción y correo de contacto.
   - `components/landing/`: logo, mocks de las pantallas (V1, E1, V3/V6 y V7), header y footer.
-  - `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts`, `app/opengraph-image.tsx`, `app/apple-icon.tsx` y `app/icon.svg`.
-  - `app/llms.txt/route.ts` y `app/llms-full.txt/route.ts`, construidos con `lib/llms.ts`.
+  - `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts` y `app/icon.svg`.
+  - Imágenes como rutas con extensión: `app/og.png`, `app/apple-touch-icon.png` y `app/favicon.ico`.
+  - `app/llms.txt`, `app/llms-full.txt` y `app/index.md` (rutas), construidos con `lib/llms.ts`.
+  - `app/not-found.tsx`: página 404 con enlaces de vuelta.
+  - `vercel.json`: despliegue estático, cabeceras y negociación de Markdown.
 
 ## Decisiones tomadas
 
@@ -53,8 +60,11 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
 - **CTA:** honesto con el estado del proyecto. Es un `mailto:` al correo de `lib/site.ts` para pedir acceso al prototipo.
 - **Rendimiento:**
   - Sin componentes cliente propios: se quitó next-themes.
-  - Solo la fuente Inter.
+  - Solo la fuente Inter, con `display: "optional"` (evita el segundo layout al cambiar de fuente).
   - `experimental.inlineCss` activado en `next.config.ts`.
+  - Sitio estático (`output: "export"`) y `scripts/postbuild.mjs` quita el runtime de React y el payload RSC: la página no tiene interactividad de cliente y eran lo único que impedía el 100 en móvil. El postbuild falla si queda JS de cliente o si en Vercel el HTML apunta a localhost.
+  - En Vercel se despliega con `"framework": null` y `outputDirectory: "out"`: desde Next 16.2 Vercel usa su adaptador dentro de `next build`, así que un postbuild sobre un despliegue Next normal llegaría tarde.
+  - Quitado el import de `tw-animate-css` (no se usaba ninguna animación).
 - **Probado y descartado:** `content-visibility: auto` en las secciones. No mejoraba el LCP y dejaba secciones en blanco en las capturas.
 - **SEO e IA:**
   - Metadatos completos, Open Graph y canonical.
@@ -62,6 +72,10 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
   - `sitemap.xml`.
   - JSON-LD con WebSite, WebPage, SoftwareApplication y FAQPage.
   - `llms.txt` y `llms-full.txt`.
+  - `/index.md` con la home en Markdown; `/` responde Markdown si se pide `Accept: text/markdown` (`Vary: Accept`, `<link rel="alternate">` y cabecera `Link`).
+  - 404 real con ayuda para volver; `favicon.ico` real para no generar errores en consola.
+  - Los enlaces del header y el footer son `/#seccion` para que funcionen también desde la 404.
+- **Pingdom:** pocas peticiones (HTML, fuente, icono y manifest), compresión y `Cache-Control` en `vercel.json` (inmutable para `/_next/static`).
 - **URL pública:** se toma sola de `VERCEL_PROJECT_PRODUCTION_URL`. Se puede forzar con `NEXT_PUBLIC_SITE_URL`.
 
 ## Registro de trabajo
@@ -84,9 +98,16 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
 - Quitado «(también el efectivo)» del párrafo del hero, a petición del usuario. Se mantiene en el título de la función de cobros, la meta descripción y `llms.txt`.
 - Reescritos todos los textos con un enfoque de mercado general: sin propietaria, entrevistas ni personas concretas. Los mocks usan «Administración» y «Recepción» como usuarios de ejemplo.
 
+- Adaptada la web al «100/100 Challenge»:
+  - Sitio estático sin runtime de cliente, 404, `/index.md` con negociación de contenido, `favicon.ico`, imágenes `.png` y `vercel.json`.
+  - Lighthouse local sobre `out/`: escritorio 100/100/100/100; móvil 100/100/100/100 en 4 de 4 pasadas (LCP 1,4 s, TBT 30–80 ms). HTML de la home: 24 KB comprimido (antes 61 KB) y 0 KB de JS.
+
 ## Pendiente
 
 - [x] Sustituir el correo provisional en `lib/site.ts`.
 - [x] Primer commit y subida a GitHub.
-- [ ] Importar el repositorio en Vercel y desplegarlo.
+- [ ] Hacer commit y push de los cambios del «100/100 Challenge».
+- [ ] Importar el repositorio en Vercel y desplegarlo (`vercel.json` ya fija build y salida).
+- [ ] Comprobar en la URL pública: `curl -H "Accept: text/markdown"` en `/`, código 404 en una ruta inventada y tipos MIME de `/og.png` e `/index.md`.
 - [ ] Pasar las tres auditorías sobre la URL pública de Vercel y anotar aquí los resultados.
+- [ ] Montar el PDF de entrega de 7 páginas.

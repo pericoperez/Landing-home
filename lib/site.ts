@@ -30,3 +30,13 @@ export const contactHref = `mailto:${site.contactEmail}?subject=${encodeURICompo
 )}&body=${encodeURIComponent(
   "Hola, llevo un gimnasio y me gustaría probar NexoGym.\n\nNombre del gimnasio:\nPersonas en recepción:\n"
 )}`
+
+/* Imagen para Open Graph y X. La genera app/og.png/route.tsx; la ruta lleva
+   extensión .png para que el servidor estático la entregue como image/png. */
+export const ogImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "NexoGym: inscribe, cobra y encuentra a tus clientes sin volver a empezar. Software de gestión para gimnasios pequeños.",
+}

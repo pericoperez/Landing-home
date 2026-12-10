@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button"
+import Link from "next/link"
 import { Logo } from "@/components/landing/logo"
 import { navLinks } from "@/lib/content"
 import { cn } from "@/lib/utils"
@@ -7,13 +8,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 sm:px-6">
-        <a
-          href="#inicio"
+        <Link
+          href="/#inicio"
           aria-label="NexoGym, volver al inicio"
           className="flex h-16 items-center rounded-md"
         >
           <Logo />
-        </a>
+        </Link>
 
         <nav
           aria-label="Principal"
@@ -33,12 +34,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <a
-          href="#contacto"
+        <Link
+          href="/#contacto"
           className={cn(buttonVariants(), "ml-auto h-10 rounded-xl px-4")}
         >
           Quiero probarlo
-        </a>
+        </Link>
       </div>
     </header>
   )

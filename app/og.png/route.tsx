@@ -1,14 +1,12 @@
 import { ImageResponse } from "next/og"
 
 import { OgMark } from "@/components/landing/og-mark"
-import { site } from "@/lib/site"
+import { ogImage, site } from "@/lib/site"
 
-export const alt =
-  "NexoGym: inscribe, cobra y encuentra a tus clientes sin volver a empezar. Software de gestión para gimnasios pequeños."
-export const size = { width: 1200, height: 630 }
-export const contentType = "image/png"
+export const dynamic = "force-static"
 
-export default function OpengraphImage() {
+/* Imagen para Open Graph y X (datos en lib/site.ts). */
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -40,6 +38,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    { width: ogImage.width, height: ogImage.height }
   )
 }

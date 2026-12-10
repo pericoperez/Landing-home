@@ -5,18 +5,19 @@ const columns = [
   {
     title: "Producto",
     links: [
-      { href: "#producto", label: "Qué es NexoGym" },
-      { href: "#funciones", label: "Funciones" },
-      { href: "#beneficios", label: "Beneficios" },
-      { href: "#para-quien", label: "Para quién" },
+      { href: "/#producto", label: "Qué es NexoGym" },
+      { href: "/#funciones", label: "Funciones" },
+      { href: "/#beneficios", label: "Beneficios" },
+      { href: "/#para-quien", label: "Para quién" },
     ],
   },
   {
     title: "Recursos",
     links: [
-      { href: "#preguntas", label: "Preguntas frecuentes" },
-      { href: "#contacto", label: "Quiero probarlo" },
+      { href: "/#preguntas", label: "Preguntas frecuentes" },
+      { href: "/#contacto", label: "Quiero probarlo" },
       { href: "/llms.txt", label: "Resumen para agentes de IA" },
+      { href: "/index.md", label: "Esta página en Markdown" },
       { href: "/sitemap.xml", label: "Mapa del sitio" },
     ],
   },
