@@ -1,6 +1,6 @@
-/* Contenido de la home. Sale de las fases 02 (investigación), 03 (UX y
-   arquitectura) y 04 (mockup). Lo usan la página, los datos estructurados
-   (JSON-LD) y las versiones para agentes de IA (llms.txt y llms-full.txt). */
+/* Contenido de la home. Lo usan la página, los datos estructurados (JSON-LD)
+   y las versiones para agentes de IA (llms.txt y llms-full.txt).
+   Los textos hablan de problemas generales del mercado, no de un gimnasio concreto. */
 
 export const navLinks = [
   { href: "#producto", label: "Producto" },
@@ -11,7 +11,7 @@ export const navLinks = [
 ] as const
 
 export const heroPoints = [
-  "Diseñado junto a una propietaria y su equipo",
+  "Pensado para equipos de recepción pequeños",
   "En español de España, sin tecnicismos",
   "Se aprende sin formación",
 ] as const
@@ -23,9 +23,9 @@ export const stats = [
     source: "Informe del sector fitness, España Activa y Deloitte",
   },
   {
-    value: "3 de 3",
-    label: "personas entrevistadas han vivido fallos al inscribir",
-    source: "Entrevistas propias, octubre de 2026",
+    value: "65 %",
+    label: "de los clientes los concentran las cadenas, que son solo el 31 % de los centros",
+    source: "Informe del sector fitness, España Activa y Deloitte",
   },
   {
     value: "4",
@@ -35,26 +35,26 @@ export const stats = [
   {
     value: "2 clics",
     label: "como máximo para llegar a cualquier pantalla",
-    source: "Mapa de navegación",
+    source: "Mapa de navegación de NexoGym",
   },
 ] as const
 
 export const problems = [
   {
-    title: "Inscripciones que hay que repetir",
-    text: "A mitad del alta, el programa pide un dato que no suele exigir y toca empezar de nuevo delante del cliente, con la foto incluida.",
+    title: "Altas que hay que repetir",
+    text: "Muchos programas piden datos de forma inconsistente a mitad del alta o bloquean campos que no se pueden corregir. Resultado: empezar de nuevo con el cliente delante.",
   },
   {
-    title: "El efectivo, en un Excel aparte",
-    text: "Si el programa no registra los pagos en metálico, la caja queda partida en dos sitios y ninguna consulta de ventas es fiable.",
+    title: "Cobros fuera del sistema",
+    text: "Cuando el efectivo no se registra bien en el programa, la caja acaba repartida entre el software y hojas de cálculo, y ninguna consulta de ventas es fiable.",
   },
   {
     title: "Filtros que no se entienden",
-    text: "Los datos están, pero consultar las ventas de un día concreto se convierte en un acertijo de fechas y términos ambiguos.",
+    text: "Los datos están, pero los términos ambiguos y los rangos de fechas poco claros convierten una consulta sencilla en un acertijo.",
   },
   {
-    title: "Un bloqueo para todo el equipo",
-    text: "Si un campo no se deja corregir, la persona en prácticas no puede seguir y tiene que llamar a la propietaria.",
+    title: "Herramientas pensadas para cadenas",
+    text: "Demasiadas funciones, precios poco transparentes y una curva de aprendizaje que un equipo pequeño o temporal no puede asumir.",
   },
 ] as const
 
@@ -80,7 +80,7 @@ export const features = [
       "El cambio a devolver se calcula al momento.",
       "«Cobrar más tarde» deja el abono como pendiente de pago.",
       "Un cobro anulado se ve tachado, pero nunca desaparece.",
-      "La administradora ve el total del día desglosado por método.",
+      "El administrador ve el total del día desglosado por método.",
     ],
   },
   {
@@ -116,7 +116,7 @@ export const extraFeatures = [
   {
     key: "anulaciones",
     title: "Anulaciones con rastro",
-    text: "El empleado solicita la anulación y la administradora la aprueba o la rechaza. Nada se borra.",
+    text: "El empleado solicita la anulación y el administrador la aprueba o la rechaza. Nada se borra.",
   },
   {
     key: "abonos",
@@ -139,7 +139,7 @@ export const benefits = [
   {
     key: "caja",
     title: "La caja, completa y en un solo sitio",
-    text: "Adiós al Excel del efectivo: cada cobro queda registrado con su método y con quién lo hizo.",
+    text: "Sin hojas de cálculo aparte: cada cobro queda registrado con su método y con quién lo hizo.",
   },
   {
     key: "equipo",
@@ -177,7 +177,7 @@ export const comparison = [
     after: "Pulsar «Un día concreto» y elegirlo en el calendario.",
   },
   {
-    before: "Llamar a la propietaria cuando algo se bloquea.",
+    before: "Llamar al responsable cada vez que algo se bloquea.",
     after: "Leer qué falla y cómo seguir, en el mismo mensaje.",
   },
   {
@@ -189,17 +189,17 @@ export const comparison = [
 export const roles = [
   {
     key: "admin",
-    name: "Carmen",
-    role: "Propietaria · rol administrador",
-    text: "Gestiona sola un gimnasio independiente, casi siempre con un cliente delante. Necesita inscribir rápido, tener todo el dinero en un sitio y delegar la recepción sin perder el control.",
-    goal: "Dedicar menos tiempo a la gestión y dejar de ser imprescindible para cada problema.",
+    name: "Administrador",
+    role: "Propietario o gerente del gimnasio",
+    text: "Lleva el negocio y, a menudo, también la recepción. Necesita inscribir rápido, tener toda la caja en un solo sitio y delegar el mostrador sin perder el control.",
+    goal: "Dedicar menos tiempo a la gestión y dejar de ser imprescindible para cada incidencia.",
   },
   {
     key: "employee",
-    name: "Álex",
-    role: "Alumno en prácticas · rol empleado",
-    text: "Lleva tres meses en el gimnasio e inscribe y da de baja clientes casi a diario. Necesita mensajes que le digan qué falla y poder corregir cualquier dato.",
-    goal: "Atender a los clientes sin interrumpir a la propietaria.",
+    name: "Empleado",
+    role: "Personal de recepción, también temporal",
+    text: "Se encarga de las altas, las bajas y los cobros del día a día, con poco tiempo para aprender la herramienta. Necesita mensajes que digan qué falla y poder corregir cualquier dato.",
+    goal: "Atender a los clientes sin depender de nadie.",
   },
 ] as const
 
@@ -220,7 +220,7 @@ export const faqs = [
   },
   {
     q: "¿Para qué tipo de gimnasio está pensado?",
-    a: "Para gimnasios independientes gestionados por su propietario o por un equipo muy reducido, incluido personal en prácticas o temporal que tiene que aprender la herramienta rápido. En España son el 69 % de los centros.",
+    a: "Para gimnasios independientes gestionados por su propietario o por un equipo reducido, incluido personal temporal que tiene que aprender la herramienta rápido. En España son el 69 % de los centros.",
   },
   {
     q: "¿Qué pasa si una inscripción falla a mitad?",
@@ -232,7 +232,7 @@ export const faqs = [
   },
   {
     q: "¿Qué puede hacer un empleado y qué no?",
-    a: "Puede inscribir, dar de baja, buscar clientes y registrar cobros. No ve la caja completa ni los ajustes. Si se equivoca en un cobro, solicita la anulación y la administradora la aprueba o la rechaza.",
+    a: "Puede inscribir, dar de baja, buscar clientes y registrar cobros. No ve la caja completa ni los ajustes. Si se equivoca en un cobro, solicita la anulación y el administrador la aprueba o la rechaza.",
   },
   {
     q: "¿Qué no incluye la primera versión?",
@@ -240,6 +240,6 @@ export const faqs = [
   },
   {
     q: "¿En qué estado está el proyecto?",
-    a: "NexoGym es un Proyecto Intermodular de 2.º de DAW. La investigación, la arquitectura y el mockup de baja fidelidad están terminados. El siguiente paso es el prototipo navegable.",
+    a: "NexoGym está en fase de diseño, como Proyecto Intermodular de 2.º de DAW. El siguiente paso es el prototipo navegable.",
   },
 ] as const

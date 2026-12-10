@@ -61,7 +61,7 @@ function Frame({
 
 function AppBar({
   active,
-  user = "Carmen · Administradora",
+  user = "Administración",
 }: {
   active: string
   user?: string
@@ -178,8 +178,8 @@ export function DashboardMock({ className }: { className?: string }) {
             </p>
           </div>
           {[
-            ["Marta Ruiz Pons", "Paso 3 · Abono", "Álex · hoy, 10:42"],
-            ["Jordi Puig Sala", "Paso 2 · Foto", "Carmen · ayer, 18:15"],
+            ["Marta Ruiz Pons", "Paso 3 · Abono", "Recepción · hoy, 10:42"],
+            ["Jordi Puig Sala", "Paso 2 · Foto", "Administración · ayer, 18:15"],
           ].map(([name, step, by]) => (
             <div
               key={name}

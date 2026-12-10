@@ -153,8 +153,8 @@ function Hero() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
             NexoGym es la herramienta de recepción para gimnasios pequeños: inscripciones
-            que guardan cada paso, todos los cobros en un solo sitio (también el efectivo) y
-            filtros que se entienden a la primera.
+            que guardan cada paso, todos los cobros en un solo sitio y filtros que se
+            entienden a la primera.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="#contacto" className={ctaPrimary}>
@@ -178,7 +178,7 @@ function Hero() {
         <figure className="mx-auto mt-16 max-w-5xl">
           <DashboardMock />
           <figcaption className="mt-4 text-center text-sm text-muted-foreground">
-            Pantalla de Inicio vista por la administradora: lo pendiente de hoy, en un clic.
+            Pantalla de Inicio vista por el administrador: lo pendiente de hoy, en un clic.
           </figcaption>
         </figure>
       </div>
@@ -197,7 +197,7 @@ const productPillars: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Users,
     title: "Para quién es",
-    text: "Para gimnasios independientes que gestiona su propietario o un equipo muy pequeño, incluido personal en prácticas que tiene que aprender rápido.",
+    text: "Para gimnasios independientes que gestiona su propietario o un equipo muy pequeño, incluido personal temporal que tiene que aprender rápido.",
   },
   {
     icon: Target,
@@ -244,12 +244,12 @@ function Product() {
         <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h3 className="text-2xl font-semibold tracking-tight text-balance">
-              Lo que pasa hoy en la recepción
+              Lo que falla hoy en el software de gestión
             </h3>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Lo cuentan la propietaria de un gimnasio independiente, el alumno en prácticas
-              que la ayuda y un socio. Los tres coinciden: el problema no es que falten
-              funciones, sino que las que hay obligan a repetir trabajo.
+              El problema de los gimnasios pequeños no suele ser que falten funciones, sino
+              que las que hay obligan a repetir trabajo, sacan datos del sistema o exigen
+              una formación que un equipo reducido no puede permitirse.
             </p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
@@ -299,7 +299,7 @@ function Features() {
           id="funciones-title"
           kicker="Funciones"
           title="Tres funciones para el día a día de la recepción"
-          intro="Cada una responde a un problema que salió en la investigación. Todas comparten la misma cabecera y los botones siempre están en el mismo sitio."
+          intro="Cada una resuelve uno de los fallos más habituales del software de gestión. Todas comparten la misma cabecera y los botones siempre están en el mismo sitio."
         />
 
         <div className="mt-16 space-y-24">
@@ -390,7 +390,7 @@ function Benefits() {
           id="beneficios-title"
           kicker="Beneficios"
           title="Lo que gana tu gimnasio desde el primer día"
-          intro="Menos tiempo con el programa y más con los clientes. Y una recepción que funciona aunque la propietaria no esté."
+          intro="Menos tiempo con el programa y más con los clientes. Y una recepción que funciona aunque el responsable no esté."
         />
 
         <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -456,7 +456,7 @@ function Audience() {
         <SectionHeading
           id="para-quien-title"
           kicker="Para quién"
-          title="Para la propietaria y para quien la ayuda en recepción"
+          title="Para quien dirige el gimnasio y para quien atiende la recepción"
           intro="Dos roles con permisos claros: el equipo atiende a los clientes y la caja queda en manos de quien debe."
         />
 

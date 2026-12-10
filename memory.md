@@ -46,6 +46,10 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
   - No se nombra a la competencia.
   - No hay precio inventado.
   - Las entrevistas se parafrasean, sin citas literales.
+- **Enfoque de los textos:** los problemas se cuentan como fallos generales del mercado del software de gestión, no como los de un gimnasio concreto.
+  - No se mencionan las entrevistas, la investigación propia ni a la propietaria.
+  - Los roles son genéricos: Administrador (propietario o gerente) y Empleado (personal de recepción). Sin personas ficticias como Carmen o Álex.
+  - Las cifras solo citan fuentes de mercado (España Activa y Deloitte) o la propia arquitectura de NexoGym.
 - **CTA:** honesto con el estado del proyecto. Es un `mailto:` al correo de `lib/site.ts` para pedir acceso al prototipo.
 - **Rendimiento:**
   - Sin componentes cliente propios: se quitó next-themes.
@@ -77,6 +81,8 @@ Registro vivo de lo que se hace en este proyecto. Se actualiza al terminar cada 
 - Puesto el correo de contacto real en `lib/site.ts` (botón «Quiero probarlo» y `llms.txt`).
 - Configurada la identidad de git local, reescrito el README y hecho el primer commit.
 - Subido a GitHub: `https://github.com/pericoperez/Landing-home` (rama `main`).
+- Quitado «(también el efectivo)» del párrafo del hero, a petición del usuario. Se mantiene en el título de la función de cobros, la meta descripción y `llms.txt`.
+- Reescritos todos los textos con un enfoque de mercado general: sin propietaria, entrevistas ni personas concretas. Los mocks usan «Administración» y «Recepción» como usuarios de ejemplo.
 
 ## Pendiente
 

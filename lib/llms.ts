@@ -15,7 +15,7 @@ import { site, siteUrl } from "@/lib/site"
 const summary = `> ${site.name} es una aplicación web de gestión para gimnasios pequeños e independientes, gestionados por una persona o por un equipo muy reducido. Resuelve tres tareas de recepción: inscribir y dar de baja clientes sin repetir pasos, registrar cobros con cualquier método (también el efectivo) y encontrar cualquier dato con filtros rápidos.`
 
 const facts = `- Idioma: español de España.
-- Usuarios: la propietaria del gimnasio (rol administrador) y su personal de recepción, incluido personal en prácticas (rol empleado).
+- Usuarios: el propietario o gerente del gimnasio (rol administrador) y el personal de recepción, también temporal (rol empleado).
 - Menú de cuatro secciones (Inicio, Clientes, Cobros y Ajustes); cualquier pantalla está a dos clics como máximo.
 - Estado: proyecto académico (${site.course}) de ${site.author}, en fase de diseño; el siguiente paso es el prototipo navegable.
 - Contacto para probarlo: ${site.contactEmail}`
